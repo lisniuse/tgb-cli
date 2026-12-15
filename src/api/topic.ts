@@ -68,8 +68,8 @@ function parseTotalPages($: CheerioAPI): number {
   return 1;
 }
 
-export function parseTopicPage(html: string, url: string, page = 1, sort: ReplySort = "earliest"): Topic {
-  const $ = load(html);
+export function parseTopicPage(html: string | CheerioAPI, url: string, page = 1, sort: ReplySort = "earliest"): Topic {
+  const $ = typeof html === "string" ? load(html) : html;
   const title = cleanText($("#stockTitle").first().text()) || cleanText($("title").text()).split("_")[0] || "(无标题)";
 
   const authorAnchor = $(".article-data .data-userid a[data-user-id]").first();

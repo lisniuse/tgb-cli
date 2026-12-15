@@ -1,4 +1,5 @@
 import { Command } from "commander";
+import { registerTopicLikes } from "./commands/topicLikes.ts";
 import { registerReadCommands } from "./commands/read.ts";
 import { registerWriteCommands } from "./commands/write.ts";
 import { registerDigestCommand } from "./commands/digest.ts";
@@ -55,6 +56,7 @@ export function createProgram(): Command {
     );
 
   registerReadCommands(program);
+  registerTopicLikes(program);
   registerWriteCommands(program);
   registerDigestCommand(program);
 
